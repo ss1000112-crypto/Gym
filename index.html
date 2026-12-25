@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ABDO — Iron Era</title>
+<meta name="claude:search" content="تطبيق ABDO (My Workout) بمقدمة سينمائية ذهبية لإدارة كورسات التمارين بالعربية: تسجيل الجولات والتكرارات والأوزان مع اقتراح زيادة تدريجية، والكارديو (مشي وركض ودراجة) بمؤقت، وقياسات الجسم والإحصائيات. يشبه تطبيقات تتبع اللياقة. التصميم رياضي بوضعين فاتح وداكن.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#050505;--card:#111010;--tx:#efe6d2;--mut:#9a8f78;--pri:#c9a24a;--pri2:#1a1205;--ok:#6fae78;--line:#2a2418;--bad:#e05a52;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:dark}
+.cheer{max-width:720px;margin:0 auto;padding:4px 16px 10px;text-align:center;color:var(--pri);font-weight:700;transition:opacity .6s;min-height:30px}
+#reg{display:flex}#reg[hidden]{display:none}
+.brand{font:900 24px Cinzel,Georgia,serif;letter-spacing:.16em;background:linear-gradient(180deg,#fff3c4,#d4a93f 50%,#7a5818);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding-bottom:84px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+h1{margin:0;font-size:20px;color:var(--pri)}h2{font-size:17px;margin:18px 0 8px}
+main{max-width:720px;margin:auto;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;animation:in .25s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.m{color:var(--mut);font-size:13px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+button{font:inherit;border:0;border-radius:12px;padding:10px 14px;background:var(--pri);color:var(--pri2);cursor:pointer;font-weight:600}
+button.g{background:transparent;color:var(--tx);border:1px solid var(--line)}button.ok{background:var(--ok)}button.bad{background:var(--bad)}
+input,select,textarea{font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px;width:100%}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:8px 0}
+label{font-size:12px;color:var(--mut);display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big{font-size:26px;font-weight:800}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.hint{background:color-mix(in srgb,var(--pri) 14%,transparent);border-radius:12px;padding:10px;font-size:14px;margin:8px 0}
+.set{display:grid;grid-template-columns:34px 1fr 1fr;gap:6px;align-items:end;margin:4px 0}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;background:none;color:var(--mut);border-radius:0;padding:12px 1px;font-size:10.5px}nav button.on{color:var(--pri)}
+.tag{display:inline-block;background:var(--line);border-radius:8px;padding:2px 8px;font-size:12px;margin:2px}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:9}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px;border-bottom:1px solid var(--line);text-align:right}
+#intro{position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;direction:ltr;transition:opacity 1.3s}
+#intro.out{opacity:0;pointer-events:none}
+#intro .c{position:relative;z-index:2;padding:0 20px}
+#dust{position:absolute;inset:0;z-index:1}
+.glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(201,162,74,.3),transparent 62%);opacity:0;animation:fo 3.5s forwards}
+.smoke{position:absolute;width:140vmax;height:60vmax;left:-20vmax;bottom:-25vmax;background:radial-gradient(closest-side,rgba(201,162,74,.17),transparent);filter:blur(40px);opacity:0;animation:fo 5s 2s forwards,dr 18s linear infinite}
+.smoke.b{bottom:-12vmax;animation-duration:5s,27s;animation-direction:normal,reverse}
+@keyframes dr{from{translate:-8% 0}to{translate:8% 0}}
+@keyframes fo{to{opacity:1}}
+.sil{position:absolute;bottom:0;left:50%;width:min(92vw,560px);transform:translateX(-50%);opacity:0;animation:sl 4.5s 3s forwards;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+@keyframes sl{to{opacity:.55}}
+.logoW{opacity:0;animation:lg 2.6s 2s forwards}
+@keyframes lg{from{opacity:0;transform:scale(1.18);filter:blur(14px)}to{opacity:1;transform:none;filter:blur(0)}}
+.logo{font:900 clamp(70px,24vw,200px)/1 Cinzel,Georgia,serif;letter-spacing:.06em;background:linear-gradient(180deg,#fff3c4,#e2b94f 33%,#8a6420 58%,#f0cf78 80%,#6e4a12);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #4a3008) drop-shadow(0 6px 0 #2e1d04) drop-shadow(0 20px 26px rgba(0,0,0,.95))}
+@keyframes ft{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.t1{font:500 clamp(12px,3.2vw,20px) Oswald,Arial,sans-serif;letter-spacing:.42em;color:#d6b25e;margin-top:22px;opacity:0;animation:ft 2.4s 6s forwards}
+.t2{font:italic 600 clamp(15px,3.7vw,24px) Cinzel,Georgia,serif;color:#f0e3c0;margin-top:14px;opacity:0;animation:ft 2.4s 8.4s forwards}
+#go{font:600 14px Oswald,Arial,sans-serif;letter-spacing:.26em;margin-top:36px;padding:17px 34px;border-radius:4px;color:#1a1205;border:1px solid #f6dc8e;background:linear-gradient(180deg,#f6dc8e,#c9a24a 45%,#7a5818 55%,#e2bb5a);box-shadow:0 0 34px rgba(201,162,74,.35),inset 0 1px 0 rgba(255,255,255,.6);opacity:0;animation:ft 2.2s 10.8s forwards}
+.ib{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));z-index:3;background:rgba(0,0,0,.45);color:#c9a24a;border:1px solid #4a3a16;font-size:13px;padding:8px 12px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;900&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="intro"><div class="glow"></div><div class="smoke"></div><div class="smoke b"></div><canvas id="dust"></canvas>
+<svg class="sil" viewBox="0 0 400 520" aria-hidden="true"><defs><linearGradient id="gg" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="0" y2="520"><stop offset="0" stop-color="#e2b94f"/><stop offset="1" stop-color="#2a1c06"/></linearGradient></defs>
+<g fill="url(#gg)" stroke="url(#gg)" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="200" cy="58" rx="27" ry="33" stroke="none"/><path stroke="none" d="M184 84h32l8 24h-48z"/><path stroke="none" d="M140 104Q200 90 260 104L322 128Q346 140 336 172L292 196Q278 240 268 300L264 345L136 345L132 300Q122 240 108 196L64 172Q54 140 78 128Z"/>
+<g id="ar"><path fill="none" stroke-width="44" d="M80 140L32 192"/><path fill="none" stroke-width="34" d="M32 192L46 108"/><ellipse cx="50" cy="166" rx="26" ry="20" stroke="none"/><circle cx="47" cy="92" r="18" stroke="none"/></g><use href="#ar" transform="translate(400 0) scale(-1 1)"/>
+<g id="lg"><path stroke="none" d="M136 340Q112 430 144 520H192L200 340Z"/></g><use href="#lg" transform="translate(400 0) scale(-1 1)"/></g></svg>
+<button id="skip" class="ib" style="left:14px">تخطي</button><button id="snd" class="ib" style="right:14px" aria-label="sound">🔇</button>
+<div class="c"><div class="logoW"><div class="logo">ABDO</div></div><div class="t1">WELCOME TO THE IRON ERA</div><div class="t2">Your Body. Your Strength. Your Legacy.</div><button id="go">START YOUR JOURNEY</button></div></div>
+<header><h1 class="brand" id="pname"></h1></header>
+<div id="cheer" class="cheer"></div>
+
+<main id="app"><div class="card m">جارٍ التحميل…</div></main>
+<div id="reg" hidden style="position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:18px"><div class="card" style="max-width:420px;width:100%"><h2 style="margin-top:0">أهلاً بك يا بطل 👋</h2><div class="m">سجّل اسمك لتُحفظ بياناتك وتكون التجربة لك. شنو نوع المسموعات اللي تحبها وقت التمرين؟</div><label style="margin-top:12px">اسم اللاعب</label><input id="rn" maxlength="30" placeholder="اكتب اسمك"><div class="row" style="margin-top:12px"><label class="tag"><input type="checkbox" style="width:auto" data-rp="songs"> أغاني</label><label class="tag"><input type="checkbox" style="width:auto" data-rp="husseini"> قصائد حسينية</label><label class="tag"><input type="checkbox" style="width:auto" data-rp="all" checked> كل الأنواع</label></div><button id="rgo" style="margin-top:16px;width:100%">ابدأ</button></div></div>
+<div id="toast" hidden></div>
+<nav id="nav"></nav>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const today=()=>iso(new Date());
+const wk=s=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()-(d.getDay()+1)%7);return iso(d)};
+const addD=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
+const rid=()=>Math.random().toString(36).slice(2,8);
+const DN=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+const CT={walk:'مشي',fast:'مشي سريع',run:'ركض',bike:'دراجة',other:'أخرى'};
+const TABS=[['home','🏠','الرئيسية'],['courses','📋','كورساتي'],['today','✅','اليوم'],['cardio','🏃','الكارديو'],['stats','📊','الإحصائيات'],['audio','🎧','صوتيات'],['body','📏','الجسم']];
+let C=null,items=[],tab='home',ui={},drafts={},ready=false,state='load',tstart=0,tint=null;
+const by=t=>items.filter(i=>i.t===t);
+const num=v=>v===''||v==null?null:+v;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,2200)};
+
+function hint(name){
+  const ss=by('s').filter(s=>s.name.toLowerCase()===name.toLowerCase()).sort((a,b)=>(b.date+b.at).localeCompare(a.date+a.at));
+  if(!ss.length)return null;
+  const l=ss[0],w=Math.max(...l.sets.map(x=>+x.w||0)),ok=l.sets.every(x=>+x.r>=+l.treps);
+  const mx=Math.max(...ss.flatMap(s=>s.sets.map(x=>+x.w||0)));
+  return{l,w,r:l.sets[0].r,n:l.sets.length,ok,sug:ok?w+(w<20?2:2.5):w,mx};
+}
+function chart(v,col){
+  if(v.length<2)return'<p class="m">سجّل جلستين على الأقل لعرض الرسم</p>';
+  const W=300,H=90,mx=Math.max(...v),mn=Math.min(...v),r=mx-mn||1;
+  const p=v.map((x,i)=>(i*W/(v.length-1)).toFixed(1)+','+(H-8-(x-mn)/r*(H-16)).toFixed(1)).join(' ');
+  return`<svg viewBox="0 0 ${W} ${H}" style="width:100%"><polyline points="${p}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/></svg><div class="m">من ${mn} إلى ${mx}</div>`;
+}
+function sessDone(c,ex){return by('s').find(s=>s.date===today()&&s.cid===c.id&&s.eid===ex.id)}
+function activeCourses(){return by('c').filter(c=>!c.archived)}
+
+/* ---------- views ---------- */
+function vHome(){
+  const t=today(),cs=activeCourses(),c=cs.find(x=>x.id===ui.sel)||cs[0];
+  const tot=c?c.ex.length:0,dn=c?c.ex.filter(e=>sessDone(c,e)).length:0,pct=tot?Math.round(dn/tot*100):0;
+  const w0=wk(t),cd=by('k').filter(k=>k.date>=w0),mins=g=>cd.filter(k=>g.includes(k.type)).reduce((a,k)=>a+k.min,0);
+  const bd=by('b').filter(b=>b.kg).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  return`<div class="card"><div class="big">أهلاً ${esc(profile().name||'بك')} 👋</div><div class="m">${new Date().toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div></div>
+  <div class="card"><div class="row sp"><b>${c?esc(c.name):'لا يوجد كورس نشط'}</b><span class="m">${dn} / ${tot}</span></div><div class="bar" style="margin:10px 0"><i style="width:${pct}%"></i></div>
+  <div class="m">إنجاز اليوم ${pct}% — المتبقي ${tot-dn}</div>
+  <div class="row" style="margin-top:10px"><button data-a="newc">+ كورس جديد</button><button class="ok" data-a="tab" data-v="today">ابدأ تمرين اليوم</button></div></div>
+  <div class="grid"><div class="card"><div class="m">مشي (هذا الأسبوع)</div><div class="big">${Math.round(mins(['walk','fast']))}<small> د</small></div></div>
+  <div class="card"><div class="m">ركض (هذا الأسبوع)</div><div class="big">${Math.round(mins(['run']))}<small> د</small></div></div>
+  <div class="card"><div class="m">آخر وزن للجسم</div><div class="big">${bd?bd.kg+' كغ':'—'}</div></div>
+  <div class="card"><div class="m">الكورسات النشطة</div><div class="big">${cs.length}</div></div></div>`;
+}
+function vCourses(){
+  if(ui.edit)return vEdit();
+  const cs=by('c').sort((a,b)=>(a.archived|0)-(b.archived|0));
+  return`<div class="row sp"><h2>كورساتي</h2><button data-a="newc">+ جديد</button></div>
+  ${cs.map(c=>`<div class="card"><div class="row sp"><b>${esc(c.name)}</b>${c.archived?'<span class="tag">مؤرشف</span>':''}</div>
+  <div class="m">${esc(c.desc||'')}</div><div class="m">${c.ex.length} تمارين · ${(c.days||[]).map(d=>DN[d]).join('، ')||'بدون أيام محددة'}</div>
+  <div class="row" style="margin-top:8px"><button data-a="editc" data-id="${c.id}">تعديل</button><button class="g" data-a="dup" data-id="${c.id}">نسخ</button>
+  <button class="g" data-a="arch" data-id="${c.id}">${c.archived?'استرجاع':'أرشفة'}</button><button class="g" data-a="share" data-id="${c.id}">مشاركة</button>
+  <button class="bad" data-a="delc" data-id="${c.id}">${ui.cf===c.id?'اضغط للتأكيد':'حذف'}</button></div>
+  ${ui.code&&ui.code.id===c.id?`<label>انسخ هذا الكود وأرسله (واتساب…). الشخص يلصقه في «استيراد كورس» فتصله نسخة مستقلة.</label><textarea rows="4" readonly onfocus="this.select()">${esc(ui.code.v)}</textarea>`:''}</div>`).join('')||'<div class="card m">لا توجد كورسات بعد. أنشئ أول كورس لك.</div>'}
+  <h2>استيراد كورس</h2><div class="card"><textarea id="imp" rows="3" placeholder="الصق كود الكورس هنا"></textarea><button style="margin-top:8px" data-a="imp">استيراد</button></div>
+  <h2>استيراد من ملف PDF</h2><div class="card"><label>اختر ملف PDF فيه تمارينك (مثل: بنش برس 4×10 20 كغ)، وسيفصل التمارين ويفتحها للمراجعة قبل الحفظ.</label><input id="pdf" type="file" accept="application/pdf">
+  <label style="margin-top:10px">أو الصق نص الجدول هنا</label><textarea id="ptxt" rows="4"></textarea><button style="margin-top:8px" data-a="imptxt">استخراج التمارين</button></div>`;
+}
+function vEdit(){
+  const c=ui.edit;
+  return`<h2>${c.id?'تعديل الكورس':'كورس جديد'}</h2><div class="card">
+  <label>اسم الكورس</label><input data-e="name" value="${esc(c.name)}" placeholder="مثال: الصدر والترايسبس">
+  <label style="margin-top:8px">الوصف</label><input data-e="desc" value="${esc(c.desc||'')}">
+  <label style="margin-top:8px">أيام التمرين</label><div class="row">${DN.map((n,i)=>`<label class="tag"><input type="checkbox" style="width:auto" data-day="${i}" ${(c.days||[]).includes(i)?'checked':''}> ${n}</label>`).join('')}</div></div>
+  <h2>التمارين</h2>${c.ex.map((e,i)=>`<div class="card"><input data-x="${i}|name" value="${esc(e.name)}" placeholder="اسم التمرين">
+  <div class="f"><div><label>الجولات</label><input type="number" data-x="${i}|sets" value="${e.sets}"></div><div><label>التكرارات</label><input type="number" data-x="${i}|reps" value="${e.reps}"></div>
+  <div><label>الوزن كغ</label><input type="number" step="0.5" data-x="${i}|kg" value="${e.kg}"></div><div><label>راحة (ث)</label><input type="number" data-x="${i}|rest" value="${e.rest}"></div></div>
+  <input data-x="${i}|note" value="${esc(e.note||'')}" placeholder="ملاحظات"><div class="row" style="margin-top:8px"><button class="g" data-a="mv" data-i="${i}" data-d="-1">↑</button><button class="g" data-a="mv" data-i="${i}" data-d="1">↓</button><button class="bad" data-a="rmx" data-i="${i}">حذف</button></div></div>`).join('')}
+  <button class="g" data-a="addx">+ إضافة تمرين</button>
+  <div class="row" style="margin:14px 0"><button class="ok" data-a="savec">حفظ الكورس</button><button class="g" data-a="cancel">إلغاء</button></div>`;
+}
+function vToday(){
+  const cs=activeCourses();if(!cs.length)return'<div class="card m">أنشئ كورساً أولاً من «كورساتي».</div>';
+  const c=cs.find(x=>x.id===ui.sel)||cs[0];
+  return`<h2>تمارين اليوم</h2><select data-sel>${cs.map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>
+  <div class="m" style="margin-top:6px">${(c.days||[]).includes(new Date().getDay())?'اليوم يوم تمرين ✅':(c.days||[]).length?'اليوم ليس من أيام التمرين المحددة، ويمكنك التمرين مع ذلك':''}</div>
+  ${c.ex.map(e=>{
+    const d=sessDone(c,e),h=hint(e.name);
+    if(d)return`<div class="card"><div class="row sp"><b>✅ ${esc(e.name)}</b><button class="g" data-a="undo" data-id="${d.id}">إلغاء الإنجاز</button></div><div class="m">${d.sets.map(s=>s.r+'×'+s.w+'كغ').join(' · ')}</div></div>`;
+    const k=c.id+e.id,dr=drafts[k]||(drafts[k]=Array.from({length:Math.max(1,+e.sets||1)},()=>({r:+e.reps||10,w:h?h.w:+e.kg||0})));
+    return`<div class="card"><b>${esc(e.name)}</b> <span class="m">الهدف: ${e.sets}×${e.reps} · راحة ${e.rest}ث</span>${e.note?`<div class="m">${esc(e.note)}</div>`:''}
+    ${h?`<div class="hint">آخر وزن استخدمته هو <b>${h.w}</b> كغم، وآخر عدد تكرارات <b>${h.r}</b>، وآخر عدد جولات <b>${h.n}</b> (بتاريخ ${h.l.date}). أعلى وزن: ${h.mx} كغم.<br>${h.ok?`يمكنك تجربة زيادة الوزن إلى <b>${h.sug}</b> كغم إذا كنت قادراً على إكمال التكرارات بالتكنيك الصحيح.`:'لم تكمل كل التكرارات آخر مرة، فيمكنك البقاء على نفس الوزن أو تخفيفه.'}
+    ${h.ok?`<div style="margin-top:6px"><button class="g" data-a="sug" data-k="${k}" data-w="${h.sug}">جرّب ${h.sug} كغ</button></div>`:''}</div>`:''}
+    ${dr.map((s,i)=>`<div class="set"><span class="m">${i+1}</span><div><label>تكرارات</label><input type="number" data-d="${k}|${i}|r" value="${s.r}"></div><div><label>كغ</label><input type="number" step="0.5" data-d="${k}|${i}|w" value="${s.w}"></div></div>`).join('')}
+    <div class="row" style="margin-top:8px"><button class="g" data-a="addset" data-k="${k}">+ جولة</button><button class="ok" data-a="done" data-c="${c.id}" data-x="${e.id}">تم الإنجاز</button></div></div>`}).join('')}`;
+}
+function vCardio(){
+  const k=by('k').sort((a,b)=>(b.date+b.at).localeCompare(a.date+a.at)),t=today(),w0=wk(t),m0=t.slice(0,7);
+  const sum=(f,g)=>k.filter(x=>f(x)).reduce((a,x)=>a+(x[g]||0),0);
+  return`<h2>الكارديو</h2><div class="card"><div class="big" id="tm">00:00</div><div class="row" style="margin:8px 0"><button class="ok" data-a="tstart">▶ بدء</button><button class="g" data-a="tstop">■ إيقاف</button></div>
+  <div class="f"><div><label>النشاط</label><select id="ct">${Object.entries(CT).map(([a,b])=>`<option value="${a}">${b}</option>`).join('')}</select></div>
+  <div><label>المدة (دقيقة)</label><input id="cm" type="number" step="0.1"></div><div><label>المسافة (كم)</label><input id="ck" type="number" step="0.01"></div>
+  <div><label>السعرات (اختياري)</label><input id="cc" type="number"></div><div><label>الخطوات (اختياري)</label><input id="cs" type="number"></div><div><label>التاريخ</label><input id="cd" type="date" value="${t}"></div></div>
+  <input id="cn" placeholder="ملاحظات"><button class="ok" style="margin-top:8px" data-a="savek">إنهاء النشاط وحفظه</button></div>
+  <div class="grid"><div class="card"><div class="m">مشي أسبوعياً</div><div class="big">${Math.round(sum(x=>x.date>=w0&&['walk','fast'].includes(x.type),'min'))} د</div></div>
+  <div class="card"><div class="m">ركض أسبوعياً</div><div class="big">${Math.round(sum(x=>x.date>=w0&&x.type==='run','min'))} د</div></div>
+  <div class="card"><div class="m">مشي شهرياً</div><div class="big">${Math.round(sum(x=>x.date.startsWith(m0)&&['walk','fast'].includes(x.type),'min'))} د</div></div>
+  <div class="card"><div class="m">ركض شهرياً</div><div class="big">${Math.round(sum(x=>x.date.startsWith(m0)&&x.type==='run','min'))} د</div></div></div>
+  <h2>السجل</h2>${k.map(x=>`<div class="card row sp"><div><b>${CT[x.type]}</b> · ${x.min} د${x.km?' · '+x.km+' كم':''}${x.steps?' · '+x.steps+' خطوة':''}${x.cal?' · '+x.cal+' سعرة':''}<div class="m">${x.date} ${esc(x.note||'')}</div></div><button class="g" data-a="delk" data-id="${x.id}">🗑</button></div>`).join('')||'<div class="card m">لا أنشطة بعد.</div>'}`;
+}
+function vStats(){
+  const t=today(),w0=wk(t),w1=addD(w0,-7),s=by('s'),k=by('k');
+  const vol=l=>l.reduce((a,x)=>a+x.sets.reduce((b,y)=>b+(+y.r||0)*(+y.w||0),0),0);
+  const inW=(l,a,b)=>l.filter(x=>x.date>=a&&x.date<b);
+  const cur=inW(s,w0,'9'),prv=inW(s,w1,w0),kc=inW(k,w0,'9'),kp=inW(k,w1,w0);
+  const row=(n,a,b)=>`<tr><td>${n}</td><td>${a}</td><td>${b}</td></tr>`;
+  const names=[...new Set(s.map(x=>x.name))],pick=ui.ex&&names.includes(ui.ex)?ui.ex:names[0];
+  const ps=s.filter(x=>x.name===pick).sort((a,b)=>(a.date+a.at).localeCompare(b.date+b.at));
+  const days=new Set(s.map(x=>x.date));
+  const recent=[...days].sort().reverse().slice(0,10);
+  return`<h2>الإحصائيات</h2><div class="grid"><div class="card"><div class="m">التمارين المكتملة</div><div class="big">${s.length}</div></div><div class="card"><div class="m">أيام التدريب</div><div class="big">${days.size}</div></div>
+  <div class="card"><div class="m">إجمالي الجولات</div><div class="big">${s.reduce((a,x)=>a+x.sets.length,0)}</div></div><div class="card"><div class="m">إجمالي التكرارات</div><div class="big">${s.reduce((a,x)=>a+x.sets.reduce((b,y)=>b+(+y.r||0),0),0)}</div></div>
+  <div class="card"><div class="m">دقائق المشي</div><div class="big">${Math.round(k.filter(x=>['walk','fast'].includes(x.type)).reduce((a,x)=>a+x.min,0))}</div></div><div class="card"><div class="m">دقائق الركض</div><div class="big">${Math.round(k.filter(x=>x.type==='run').reduce((a,x)=>a+x.min,0))}</div></div>
+  <div class="card"><div class="m">المسافة الكلية (كم)</div><div class="big">${+k.reduce((a,x)=>a+(x.km||0),0).toFixed(1)}</div></div></div>
+  <h2>مقارنة الأسبوع الحالي بالسابق</h2><div class="card"><table><tr><th></th><th>الحالي</th><th>السابق</th></tr>${row('تمارين مكتملة',cur.length,prv.length)}${row('الحجم (كغ×تكرار)',vol(cur),vol(prv))}${row('دقائق كارديو',Math.round(kc.reduce((a,x)=>a+x.min,0)),Math.round(kp.reduce((a,x)=>a+x.min,0)))}${row('مسافة (كم)',+kc.reduce((a,x)=>a+(x.km||0),0).toFixed(1),+kp.reduce((a,x)=>a+(x.km||0),0).toFixed(1))}</table></div>
+  <h2>تطور تمرين</h2>${names.length?`<select data-ex>${names.map(n=>`<option ${n===pick?'selected':''}>${esc(n)}</option>`).join('')}</select>
+  <div class="card"><b>الوزن (أعلى وزن بكل جلسة)</b>${chart(ps.map(x=>Math.max(...x.sets.map(y=>+y.w||0))),'var(--pri)')}<b>التكرارات (الجولة الأولى)</b>${chart(ps.map(x=>+x.sets[0].r||0),'var(--ok)')}</div>`:'<div class="card m">لا بيانات بعد.</div>'}
+  <h2>آخر أيام التدريب</h2>${recent.map(d=>`<div class="card"><b>${d}</b><div class="m">${s.filter(x=>x.date===d).map(x=>esc(x.name)).join('، ')}</div></div>`).join('')}`;
+}
+function vBody(){
+  const b=by('b').sort((a,b)=>b.date.localeCompare(a.date)),ws=[...b].reverse().filter(x=>x.kg).map(x=>x.kg);
+  return`<h2>تطور الجسم</h2><div class="card"><div class="f">${[['bd','التاريخ','date',today()],['bk','الوزن كغ','number',''],['bh','الطول سم','number',''],['bw','الخصر','number',''],['bc','الصدر','number',''],['ba','الذراع','number',''],['bt','الفخذ','number','']].map(([i,l,t,v])=>`<div><label>${l}</label><input id="${i}" type="${t}" step="0.1" value="${v}"></div>`).join('')}</div><button class="ok" data-a="saveb">حفظ القياس</button></div>
+  <div class="card"><b>تغير الوزن</b>${chart(ws,'var(--pri)')}</div>
+  ${b.map(x=>`<div class="card row sp"><div><b>${x.date}</b><div class="m">${[['الوزن',x.kg],['الطول',x.h],['الخصر',x.waist],['الصدر',x.chest],['الذراع',x.arm],['الفخذ',x.thigh]].filter(a=>a[1]).map(a=>a[0]+' '+a[1]).join(' · ')}</div></div><button class="g" data-a="delb" data-id="${x.id}">🗑</button></div>`).join('')}`;
+}
+
+/* ---------- render ---------- */
+function render(){
+  $('#nav').innerHTML=TABS.map(([k,i,n])=>`<button class="${k===tab?'on':''}" data-a="tab" data-v="${k}"><div>${i}</div>${n}</button>`).join('');
+  const a=$('#app');
+  if(state==='nolog'){a.innerHTML='<div class="card">يجب فتح الرابط وأنت مسجّل الدخول في Claude ليتم حفظ بياناتك.</div>';return}
+  if(!ready){a.innerHTML='<div class="card m">جارٍ تحميل بياناتك…</div>';return}
+  a.innerHTML={home:vHome,courses:vCourses,today:vToday,cardio:vCardio,stats:vStats,audio:vAudio,body:vBody}[tab]();
+}
+
+/* ---------- PDF ---------- */
+function loadScript(u){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('تعذّر تحميل '+u.split('/').pop()));document.head.appendChild(s)})}
+async function loadPdfJs(){
+  if(window.pdfjsLib)return;
+  const b='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/';
+  await loadScript(b+'pdf.min.js');await loadScript(b+'pdf.worker.min.js');
+  window.pdfjsWorker=window.pdfjsWorker||window['pdfjs-dist/build/pdf.worker'];
+  pdfjsLib.GlobalWorkerOptions.workerSrc=b+'pdf.worker.min.js';
+}
+async function pdfText(file){
+  await loadPdfJs();
+  const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise,out=[];
+  for(let p=1;p<=pdf.numPages;p++){
+    const tc=await(await pdf.getPage(p)).getTextContent(),rows={};
+    tc.items.forEach(i=>{const y=Math.round(i.transform[5]/3);(rows[y]=rows[y]||[]).push(i)});
+    Object.keys(rows).map(Number).sort((a,b)=>b-a).forEach(y=>{
+      const r=rows[y],rtl=/[\u0600-\u06FF]/.test(r.map(i=>i.str).join(''));
+      out.push(r.sort((a,b)=>rtl?b.transform[4]-a.transform[4]:a.transform[4]-b.transform[4]).map(i=>i.str).join(' '));
+    });
+  }
+  return out.join('\n');
+}
+function parseWorkout(txt){
+  txt=txt.normalize('NFKC').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  const ex=[];let day='',pend='';
+  for(const raw of txt.split(/\n+/)){
+    let l=raw.replace(/[•·▪●◦■□✓]/g,' ').replace(/\s+/g,' ').trim();if(!l)continue;
+    l=l.replace(/^\d+\s*[.)\-–]\s*/,'');
+    let sets=0,reps=0,kg=0,rest=0,m;
+    if(m=l.match(/(\d+)\s*[x×*✕]\s*(\d+)/i)){sets=+m[1];reps=+m[2];l=l.replace(m[0],' ')}
+    if(m=l.match(/(\d+)\s*(?:جولات|جولة|مجموعات|مجموعة|sets?)/i)){sets=sets||+m[1];l=l.replace(m[0],' ')}
+    if(m=l.match(/(\d+)\s*(?:تكرارات|تكرار|عدات|عدة|reps?)/i)){reps=reps||+m[1];l=l.replace(m[0],' ')}
+    if(m=l.match(/(\d+(?:[.,]\d+)?)\s*(?:كغم|كغ|كيلو|kg)/i)){kg=+m[1].replace(',','.');l=l.replace(m[0],' ')}
+    if(m=l.match(/(\d+)\s*(?:ثانية|ثواني|ثانيه|sec)/i)){rest=+m[1];l=l.replace(m[0],' ')}
+    if(!(sets&&reps)&&!/يوم|day|week|أسبوع|اسبوع/i.test(l)){
+      const n=(l.match(/\d+(?:[.,]\d+)?/g)||[]).map(v=>+v.replace(',','.'));
+      if(n.length>=2&&!sets&&!reps){sets=n[0];reps=n[1];kg=kg||n[2]||0;l=l.replace(/\d+(?:[.,]\d+)?/g,' ')}
+      else if(n.length===1&&!reps&&n[0]<=60&&/[^\d\s.\-–:]{2}/.test(l.replace(/\d+/g,''))){reps=n[0];l=l.replace(/\d+(?:[.,]\d+)?/g,' ')}
+    }
+    let name=l.replace(/(?:^|\s)(?:راحة|وزن)(?=\s|$)/g,' ').replace(/^[\s\d.\-–:)(]+|[\s\-–:()]+$/g,'').replace(/\s+/g,' ').trim();
+    if(!(sets||reps)){
+      if(name&&name.length<45&&!/\d/.test(name)){if(/يوم|day/i.test(name))day=name;else pend=name}
+      continue;
+    }
+    if(!name||name.length<2)name=pend;
+    if(!name)continue;
+    ex.push({id:rid(),name:name.slice(0,80),sets:sets||3,reps:reps||10,kg,rest:rest||60,note:day});pend='';
+  }
+  return ex;
+}
+function fromText(txt,title){
+  const ex=parseWorkout(txt);
+  if(!ex.length)return toast('لم أجد تمارين. جرّب لصق النص أو أضفها يدوياً');
+  ui={edit:{name:title,desc:'مستورد من PDF',days:[],ex}};tab='courses';render();toast('تم استخراج '+ex.length+' تمرين. راجعها ثم احفظ');
+}
+async function pdfImport(f){
+  toast('جارٍ قراءة الملف…');
+  try{const t=await pdfText(f);if(t.trim().length<10)return toast('الملف لا يحتوي نصاً (ربما صور ممسوحة)');fromText(t,f.name.replace(/\.pdf$/i,''))}
+  catch(e){toast('تعذّر قراءة الملف: '+(e&&e.message||''))}
+}
+
+/* ---------- actions ---------- */
+const V=id=>document.getElementById(id).value;
+const A={
+  tab(e){tab=e.dataset.v;ui={sel:ui.sel};render()},
+  theme(){const r=document.documentElement,d=matchMedia('(prefers-color-scheme: dark)').matches,c=r.dataset.theme||(d?'dark':'light');r.dataset.theme=c==='dark'?'light':'dark'},
+  newc(){tab='courses';ui={edit:{name:'',desc:'',days:[],ex:[]}};render()},
+  editc(e){ui={edit:JSON.parse(JSON.stringify(by('c').find(c=>c.id===e.dataset.id)))};render()},
+  cancel(){ui={};render()},
+  addx(){ui.edit.ex.push({id:rid(),name:'',sets:3,reps:10,kg:0,rest:60,note:''});render()},
+  rmx(e){ui.edit.ex.splice(+e.dataset.i,1);render()},
+  mv(e){const i=+e.dataset.i,j=i+ +e.dataset.d,x=ui.edit.ex;if(j<0||j>=x.length)return;[x[i],x[j]]=[x[j],x[i]];render()},
+  async savec(){
+    const c=ui.edit;if(!c.name.trim())return toast('اكتب اسم الكورس');
+    c.ex=c.ex.filter(x=>x.name.trim());const{id,...d}=c;d.t='c';d.created=d.created||new Date().toISOString();
+    try{id?await C.doc(id).set(d):await C.add(d);ui={};toast('تم حفظ الكورس');render()}catch(err){toast('تعذّر الحفظ')}
+  },
+  async dup(e){const{id,...d}=by('c').find(c=>c.id===e.dataset.id);d.name+=' (نسخة)';d.archived=false;d.ex=d.ex.map(x=>({...x,id:rid()}));await C.add(d);toast('تم النسخ')},
+  async arch(e){const c=by('c').find(c=>c.id===e.dataset.id);await C.doc(c.id).update({archived:!c.archived})},
+  async delc(e){if(ui.cf!==e.dataset.id){ui.cf=e.dataset.id;return render()}ui.cf=null;await C.doc(e.dataset.id).delete();toast('تم الحذف (سجلات التمارين السابقة محفوظة)')},
+  share(e){const c=by('c').find(c=>c.id===e.dataset.id),p={n:c.name,d:c.desc||'',days:c.days||[],ex:c.ex.map(({name,sets,reps,kg,rest,note})=>({name,sets,reps,kg,rest,note}))};
+    ui.code={id:c.id,v:btoa(unescape(encodeURIComponent(JSON.stringify(p))))};render()},
+  async imp(){
+    try{const p=JSON.parse(decodeURIComponent(escape(atob(V('imp').trim()))));
+      await C.add({t:'c',name:String(p.n).slice(0,80),desc:String(p.d||'').slice(0,300),days:(p.days||[]).filter(x=>x>=0&&x<7),created:new Date().toISOString(),
+        ex:p.ex.slice(0,60).map(x=>({id:rid(),name:String(x.name).slice(0,80),sets:+x.sets||3,reps:+x.reps||10,kg:+x.kg||0,rest:+x.rest||60,note:String(x.note||'').slice(0,200)}))});
+      toast('تم استيراد نسخة الكورس')}catch(err){toast('الكود غير صالح')}
+  },
+  sug(e){drafts[e.dataset.k].forEach(s=>s.w=+e.dataset.w);render()},
+  addset(e){const d=drafts[e.dataset.k];d.push({...d[d.length-1]});render()},
+  async done(e){
+    const c=by('c').find(x=>x.id===e.dataset.c),x=c.ex.find(y=>y.id===e.dataset.x),k=c.id+x.id;
+    const sets=drafts[k].map(s=>({r:+s.r||0,w:+s.w||0}));
+    await C.add({t:'s',date:today(),at:new Date().toISOString(),cid:c.id,cname:c.name,eid:x.id,name:x.name,treps:+x.reps||0,tsets:+x.sets||0,rest:x.rest,sets});
+    delete drafts[k];toast('أحسنت! تم تسجيل التمرين ✅');
+  },
+  async undo(e){await C.doc(e.dataset.id).delete()},
+  tstart(){if(tint)return;tstart=Date.now();tint=setInterval(()=>{const s=Math.floor((Date.now()-tstart)/1000),el=$('#tm');if(el)el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500)},
+  tstop(){if(!tint)return;clearInterval(tint);tint=null;$('#cm').value=Math.max(0.1,(Date.now()-tstart)/60000).toFixed(1)},
+  async savek(){
+    if(tint)A.tstop();const m=+V('cm');if(!(m>0))return toast('أدخل مدة النشاط');
+    await C.add({t:'k',type:V('ct'),min:m,km:num(V('ck')),cal:num(V('cc')),steps:num(V('cs')),date:V('cd')||today(),note:V('cn'),at:new Date().toISOString()});
+    toast('تم حفظ النشاط');
+  },
+  async delk(e){await C.doc(e.dataset.id).delete()},
+  async saveb(){
+    const d={t:'b',date:V('bd')||today(),kg:num(V('bk')),h:num(V('bh')),waist:num(V('bw')),chest:num(V('bc')),arm:num(V('ba')),thigh:num(V('bt'))};
+    if(!d.kg&&!d.waist&&!d.chest&&!d.arm&&!d.thigh)return toast('أدخل قياساً واحداً على الأقل');
+    await C.add(d);toast('تم حفظ القياس');
+  },
+  async delb(e){await C.doc(e.dataset.id).delete()},
+  imptxt(){fromText(V('ptxt'),'كورس مستورد')}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;try{const r=A[b.dataset.a](b);if(r&&r.catch)r.catch(()=>toast('حدث خطأ، حاول مرة أخرى'))}catch(x){toast('حدث خطأ')}});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.e)ui.edit[t.dataset.e]=t.value;
+  else if(t.dataset.x){const[i,f]=t.dataset.x.split('|');ui.edit.ex[+i][f]=['sets','reps','kg','rest'].includes(f)?+t.value:t.value}
+  else if(t.dataset.d){const[k,i,f]=t.dataset.d.split('|');drafts[k][+i][f]=+t.value}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.day!==undefined){const d=+t.dataset.day,a=ui.edit.days||(ui.edit.days=[]);t.checked?a.includes(d)||a.push(d):a.splice(a.indexOf(d),1)}
+  else if(t.dataset.sel!==undefined){ui.sel=t.value;render()}
+  else if(t.dataset.ex!==undefined){ui.ex=t.value;render()}
+  else if(t.id==='pdf'&&t.files[0]){pdfImport(t.files[0])}
+});
+
+/* ---------- start ---------- */
+let prof=null;try{prof=JSON.parse(localStorage.getItem('abdo_profile')||'null')}catch(e){}
+const profile=()=>prof||{name:'',pref:['all']};
+const setName=()=>{$('#pname').textContent=prof?prof.name:''};
+function showReg(){if(!prof)$('#reg').hidden=false}
+setName();
+$('#pname').style.cursor='pointer';$('#pname').onclick=()=>{$('#rn').value=profile().name;$('#reg').hidden=false};
+$('#rgo').onclick=()=>{
+  const n=$('#rn').value.trim();if(!n)return toast('اكتب اسمك');
+  let pf=[...document.querySelectorAll('[data-rp]:checked')].map(i=>i.dataset.rp);if(!pf.length||pf.includes('all'))pf=['all'];
+  prof={name:n.slice(0,30),pref:pf};try{localStorage.setItem('abdo_profile',JSON.stringify(prof))}catch(e){}
+  $('#reg').hidden=true;setName();render();
+};
+const CH=['كل تكرار يقرّبك من هدفك 💪','الحديد لا يجامل… استمر 🔥','اليوم أقوى من أمس','لا تتوقف عند التعب، توقف عند الإنجاز','جسمك يتغيّر بقدر التزامك','خطوة صغيرة كل يوم تصنع بطلاً','الألم مؤقت والفخر يدوم'];
+let ci=0;const chEl=$('#cheer');
+function cheer(){chEl.style.opacity=0;setTimeout(()=>{chEl.textContent=CH[ci++%CH.length];chEl.style.opacity=1},500)}
+cheer();setInterval(cheer,6000);
+/* audio */
+const AC=[['songs','أغاني'],['husseini','قصائد حسينية'],['motiv','حماس وتحفيز'],['quran','تلاوات'],['podcast','بودكاست']];
+let adb=null,audio=[];
+const idb=()=>new Promise(ok=>{try{const r=indexedDB.open('abdoAudio',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)}catch(e){ok(null)}});
+const ioReq=(m,fn)=>new Promise(ok=>{if(!adb)return ok(null);try{const t=adb.transaction('f',m),q=fn(t.objectStore('f'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>ok(null)}catch(e){ok(null)}});
+async function loadAudio(){adb=await idb();audio=(await ioReq('readonly',s=>s.getAll()))||[];audio.forEach(a=>a.url=URL.createObjectURL(a.blob))}
+async function addAudio(cat,files){
+  for(const f of files){const a={id:rid()+rid(),cat,name:f.name.replace(/\.[^.]+$/,''),blob:f};await ioReq('readwrite',s=>s.put(a));a.url=URL.createObjectURL(f);audio.push(a)}
+  render();toast('تمت الإضافة');
+}
+A.delau=async e=>{await ioReq('readwrite',s=>s.delete(e.dataset.id));audio=audio.filter(a=>a.id!==e.dataset.id);render()};
+function vAudio(){
+  const p=profile(),all=p.pref.includes('all'),show=all?AC:AC.filter(c=>p.pref.includes(c[0]));
+  return`<h2>🎧 المسموعات</h2><div class="m">أضف ملفاتك الصوتية من جهازك لكل قسم، وتبقى محفوظة هنا على هذا الجهاز.</div>
+  ${show.map(([k,n])=>{const l=audio.filter(a=>a.cat===k);return`<div class="card"><div class="row sp"><b>${n}</b><label class="tag" style="cursor:pointer">+ إضافة<input type="file" accept="audio/*" multiple hidden data-au="${k}"></label></div>
+  ${l.map(a=>`<div style="margin-top:8px"><div class="row sp"><span>${esc(a.name)}</span><button class="g" data-a="delau" data-id="${a.id}">🗑</button></div><audio controls preload="none" src="${a.url}" style="width:100%"></audio></div>`).join('')||'<div class="m">لا توجد ملفات بعد.</div>'}</div>`}).join('')}
+  <div class="card"><b>الأقسام المعروضة</b><div class="row" style="margin-top:6px">${AC.map(([k,n])=>`<label class="tag"><input type="checkbox" style="width:auto" data-pf="${k}" ${all||p.pref.includes(k)?'checked':''}> ${n}</label>`).join('')}</div></div>`;
+}
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.au&&t.files.length)addAudio(t.dataset.au,[...t.files]);
+  else if(t.dataset.pf){
+    const p=profile(),s=new Set(p.pref.includes('all')?AC.map(c=>c[0]):p.pref);t.checked?s.add(t.dataset.pf):s.delete(t.dataset.pf);
+    prof={name:p.name,pref:s.size===AC.length?['all']:[...s]};try{localStorage.setItem('abdo_profile',JSON.stringify(prof))}catch(x){}render();
+  }
+});
+loadAudio().then(()=>render());
+const KEY='myworkout_v1';
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){toast('تعذّر الحفظ في هذا المتصفح')}}
+C={
+  async add(d){items.push({id:rid()+rid(),...d});persist();render()},
+  doc(id){return{
+    async set(d){items=items.filter(i=>i.id!==id);items.push({id,...d});persist();render()},
+    async update(d){const i=items.find(x=>x.id===id);if(i)Object.assign(i,d);persist();render()},
+    async delete(){items=items.filter(i=>i.id!==id);persist();render()}
+  }}
+};
+try{items=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){items=[]}
+ready=true;render();
+</script>
+<script>
+(()=>{
+  const I=$('#intro');let snd=false,ac,raf;
+  function boom(){if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(72,t);o.frequency.exponentialRampToValueAtTime(28,t+1.8);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.9,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+2);o.connect(g);g.connect(ac.destination);o.start();o.stop(t+2.1)}catch(e){}}
+  $('#snd').onclick=()=>{snd=!snd;$('#snd').textContent=snd?'🔊':'🔇';boom()};
+  setTimeout(boom,2400);
+  function leave(b){if(b)boom();I.classList.add('out');cancelAnimationFrame(raf);setTimeout(()=>I.remove(),1400);showReg()}
+  $('#go').onclick=()=>leave(true);$('#skip').onclick=()=>leave(false);
+  const cv=$('#dust'),x=cv.getContext('2d');let W,H;const P=[];
+  const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};rs();addEventListener('resize',rs);
+  for(let i=0;i<80;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,s:Math.random()*.15+.03,a:Math.random()*.6+.2});
+  (function fr(){x.clearRect(0,0,W,H);for(const p of P){p.y-=p.s/100;p.x+=Math.sin(p.y*20+p.r)*.0003;if(p.y<0)p.y=1;x.fillStyle='rgba(224,185,95,'+p.a*.6+')';x.beginPath();x.arc(p.x*W,p.y*H,p.r,0,7);x.fill()}raf=requestAnimationFrame(fr)})();
+})();
+</script>
+</body>
+</html>
